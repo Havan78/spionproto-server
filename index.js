@@ -92,7 +92,7 @@ io.on("connection", (socket) => {
     socket.on('answer', async ({ socketId, roomId }) => {
         try {
             let room = await Room.findById(roomId);
-            const player = players.find(p => p.socketID === socketId);
+            const player = room.players.find(p => p.socketID === socketId);
             //if (!player) return;   
             player.answered = true;
             room = await room.save();
